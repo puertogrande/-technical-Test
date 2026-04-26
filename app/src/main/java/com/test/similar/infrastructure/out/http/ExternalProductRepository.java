@@ -27,7 +27,8 @@ public class ExternalProductRepository implements ProductRepository {
                 .retrieve()
                 .onStatus(status -> status.value() == 404,
                         resp -> Mono.error(new ProductNotFoundException()))
-                .bodyToFlux(String.class);
+                .bodyToMono(String[].class)
+                .flatMapMany(Flux::fromArray);
     }
 
     @Override

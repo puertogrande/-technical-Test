@@ -1,4 +1,4 @@
-package com.test.similar.app;
+package com.test.similar;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
